@@ -1,0 +1,134 @@
+{
+  "name": "rails-reference-lookup",
+  "displayName": "Rails Reference Lookup",
+  "description": "Look up references to Rails Active Record fields and Ruby/Rails methods from models, schema.rb, templates, and Ruby code.",
+  "version": "0.0.1",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "homepage": "https://github.com/SilvanJost/vscode-rails-reference-lookup#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SilvanJost/vscode-rails-reference-lookup.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SilvanJost/vscode-rails-reference-lookup/issues"
+  },
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "rails",
+    "ruby",
+    "active record",
+    "activerecord",
+    "methods",
+    "references",
+    "schema"
+  ],
+  "activationEvents": [
+    "onLanguage:ruby",
+    "onLanguage:erb",
+    "onLanguage:haml",
+    "onLanguage:slim",
+    "onCommand:railsFieldReferences.findReferences",
+    "onCommand:railsFieldReferences.diagnoseAtCursor"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "railsFieldReferences.findReferences",
+        "title": "Rails: Lookup References",
+        "category": "Rails"
+      },
+      {
+        "command": "railsFieldReferences.diagnoseAtCursor",
+        "title": "Rails: Diagnose Reference Lookup at Cursor",
+        "category": "Rails"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "railsFieldReferences.findReferences",
+        "key": "shift+f12",
+        "mac": "shift+f12",
+        "when": "editorTextFocus && config.railsFieldReferences.overrideShiftF12 && (resourceLangId == ruby || resourceLangId == erb || resourceLangId == haml || resourceLangId == slim)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "railsFieldReferences.findReferences",
+          "when": "resourceLangId == ruby || resourceLangId == erb || resourceLangId == haml || resourceLangId == slim",
+          "group": "navigation@5"
+        },
+        {
+          "command": "railsFieldReferences.diagnoseAtCursor",
+          "when": "resourceLangId == ruby || resourceLangId == erb || resourceLangId == haml || resourceLangId == slim",
+          "group": "navigation@6"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Rails Reference Lookup",
+      "properties": {
+        "railsFieldReferences.includeGlobs": {
+          "type": "array",
+          "default": [
+            "*.rb",
+            "Gemfile",
+            "Rakefile",
+            "config.ru",
+            "bin/*",
+            "app/**/*.rb",
+            "app/**/*.erb",
+            "app/**/*.haml",
+            "app/**/*.slim",
+            "config/**/*.rb",
+            "db/**/*.rb",
+            "lib/**/*.rb",
+            "lib/**/*.rake",
+            "spec/**/*.rb",
+            "test/**/*.rb"
+          ],
+          "description": "Workspace globs searched for Rails field and method references."
+        },
+        "railsFieldReferences.excludeGlob": {
+          "type": "string",
+          "default": "**/{node_modules,tmp,log,vendor,bundle,.git}/**",
+          "description": "Glob excluded while searching Rails references."
+        },
+        "railsFieldReferences.enableRubyMethodReferences": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also provide Shift+F12 references for Ruby method-like identifiers using a lightweight text search."
+        },
+        "railsFieldReferences.overrideShiftF12": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use this extension's lookup command for Shift+F12 in Ruby, ERB, Haml, and Slim files."
+        }
+      }
+    }
+  },
+  "files": [
+    "extension.js",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "node --check extension.js",
+    "vscode:prepublish": "npm run lint",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.84.0",
+    "@vscode/vsce": "^3.6.1"
+  }
+}
